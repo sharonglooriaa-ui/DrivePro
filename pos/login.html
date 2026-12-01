@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Kasir POS — DrivePro</title>
+    <link rel="stylesheet" href="css/pos.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            background: linear-gradient(135deg, #07193d 0%, #103c8c 100%);
+        }
+        .login-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 32px 28px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 45px rgba(7, 25, 61, 0.28);
+        }
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .field-group label {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #07193d;
+        }
+        input, select {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 13.5px;
+            color: #0f172a;
+            background: #ffffff;
+            outline: none;
+        }
+        input:focus, select:focus {
+            border-color: #1d63dc;
+        }
+        .btn-primary {
+            background: #103c8c;
+            color: #ffffff;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 6px;
+        }
+        .btn-primary:hover {
+            background: #1d63dc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div style="text-align:center; margin-bottom:22px;">
+            <img src="assets/logo.jpg" alt="DrivePro Logo" style="width:54px; height:54px; border-radius:14px; margin-bottom:10px;">
+            <h1 style="font-size:21px; font-weight:800; color:#07193d; margin-bottom:4px;">DrivePro POS Kasir</h1>
+            <p style="font-size:13px; color:#64748b;">Masuk menggunakan akun Kasir / Billing cabang</p>
+        </div>
+
+        <form id="posLoginForm" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="field-group">
+                <label>Pilih Akun Demo Kasir (Cepat)</label>
+                <select id="quickCashierSelect" onchange="fillCashierDemo(this.value)">
+                    <option value="0">Nadia Putri — DrivePro Bandung</option>
+                    <option value="1">Alya Maharani — DrivePro Jakarta</option>
+                    <option value="2">Kevin Wijaya — DrivePro Surabaya</option>
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label>Email Kasir *</label>
+                <input type="email" id="cashierEmail" value="nadia.kasir@drivepro.id" required>
+            </div>
+
+            <div class="field-group">
+                <label>Kata Sandi *</label>
+                <input type="password" id="cashierPassword" value="123" required>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Buka Shift &amp; Masuk POS &rarr;
+            </button>
+        </form>
+    </div>
+
+    <script src="js/pos-store.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

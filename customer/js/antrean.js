@@ -389,7 +389,7 @@ function renderMyTicketStatus(data, ticketCode) {
             headlineEl.textContent = `Sedang Dikerjakan di Bay ${inBay.bay}`;
             descEl.textContent = `${inBay.car} • ${inBay.service} sedang ditangani teknisi.`;
             estEl.textContent = inBay.est;
-            updateStepperUI(2);
+            updateStepperUI(3);
         }
         return;
     }

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil &amp; Rekap Laci Kasir — DrivePro POS</title>
+    <link rel="stylesheet" href="css/pos.css">
+</head>
+<body>
+
+    <header class="top-navbar">
+        <div class="nav-container">
+            <a href="kasir.html" class="brand-logo">
+                <img src="assets/logo.jpg" alt="DrivePro Logo" class="logo-img">
+                <div class="logo-text">
+                    <strong>DrivePro <span class="pos-role-pill">POS Kasir</span></strong>
+                    <small id="navBranchLabel">DRIVEPRO BANDUNG</small>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <a href="kasir.html">Kasir Pembayaran</a>
+                <a href="riwayat.html">Riwayat Transaksi</a>
+                <a href="profil.html" class="active">Profil &amp; Laci Kasir</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="pos-page-hero">
+        <div class="container">
+            <h1>Profil Kasir &amp; Rekap Keuangan Shift</h1>
+            <p>Pantau saldo uang sebelum shift, total pemasukan tunai setelah dikasirin, dan pemasukan online/non-tunai.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- 4 KARTU REKAP UANG KASIR -->
+        <div class="finance-kpi-grid">
+            <div class="kpi-card">
+                <small>1. UANG SEBELUMNYA (MODAL LACI AWAL)</small>
+                <strong id="kpiOpeningCash">Rp 0</strong>
+                <span style="font-size:12px; color:var(--text-muted);">Saldo awal sebelum transaksi shift</span>
+            </div>
+
+            <div class="kpi-card" style="border-color:#93c5fd; background:var(--blue-soft);">
+                <small style="color:var(--blue-primary);">2. TOTAL UANG FISIK LACI (SETELAH DIKASIRIN)</small>
+                <strong id="kpiCurrentDrawerCash" style="color:var(--blue-primary);">Rp 0</strong>
+                <span style="font-size:12px; color:var(--blue-accent);" id="kpiCashInDelta">+ Rp 0 pemasukan tunai</span>
+            </div>
+
+            <div class="kpi-card" style="border-color:#99f6e4; background:#f0fdfa;">
+                <small style="color:#0f766e;">3. UANG MASUK ONLINE (QRIS / TRANSFER / EDC)</small>
+                <strong id="kpiOnlineIncome" style="color:#0f766e;">Rp 0</strong>
+                <span style="font-size:12px; color:#0d9488;" id="kpiOnlineCount">0 transaksi non-tunai</span>
+            </div>
+
+            <div class="kpi-card">
+                <small>4. TOTAL KESELURUHAN OMZET + MODAL</small>
+                <strong id="kpiGrandBalance">Rp 0</strong>
+                <span style="font-size:12px; color:var(--text-muted);">Gabungan kas fisik &amp; saldo online</span>
+            </div>
+        </div>
+
+        <!-- PROFIL KASIR & GANTI SHIFT -->
+        <div class="card-box" style="max-width:640px; margin-bottom:48px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1px solid #e2e8f0; margin-bottom:16px;">
+                <div>
+                    <h3 style="font-size:18px; font-weight:800; color:var(--blue-dark);" id="profileCashierName">-</h3>
+                    <span style="font-size:13px; color:var(--blue-accent); font-weight:700;" id="profileCashierRole">-</span>
+                </div>
+                <a href="login.html" class="btn-outline" style="color:var(--danger-text); border-color:#fca5a5;">
+                    Keluar / Tutup Shift
+                </a>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:13.5px; margin-bottom:18px;">
+                <div>
+                    <span style="display:block; font-size:11.5px; color:var(--text-muted);">ID Kasir</span>
+                    <strong id="profileCashierId">-</strong>
+                </div>
+                <div>
+                    <span style="display:block; font-size:11.5px; color:var(--text-muted);">Cabang Bengkel</span>
+                    <strong id="profileCashierBranch">-</strong>
+                </div>
+                <div>
+                    <span style="display:block; font-size:11.5px; color:var(--text-muted);">Jadwal Shift</span>
+                    <strong id="profileCashierShift">-</strong>
+                </div>
+                <div>
+                    <span style="display:block; font-size:11.5px; color:var(--text-muted);">Email Akun</span>
+                    <strong id="profileCashierEmail">-</strong>
+                </div>
+            </div>
+
+            <!-- Sesuaikan Modal Awal Laci -->
+            <div style="background:#f8fafd; border:1px solid #dbe3f0; border-radius:12px; padding:14px;">
+                <label style="display:block; font-size:12.5px; font-weight:800; color:var(--blue-dark); margin-bottom:6px;">
+                    Atur Uang Modal Laci Awal (Rp)
+                </label>
+                <div style="display:flex; gap:10px;">
+                    <input type="number" id="editOpeningCashInput" min="0" step="50000">
+                    <button type="button" class="btn-primary" onclick="updateOpeningCashAmount()">Simpan Saldo Awal</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2026 DrivePro Point of Sale System</span>
+            <span>Cashier Shift Reconciliation</span>
+        </div>
+    </footer>
+
+    <script src="js/pos-store.js"></script>
+    <script src="js/profil.js"></script>
+</body>
+</html>

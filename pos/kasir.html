@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir &amp; Pembayaran — DrivePro POS</title>
+    <link rel="stylesheet" href="css/pos.css">
+</head>
+<body>
+
+    <header class="top-navbar">
+        <div class="nav-container">
+            <a href="kasir.html" class="brand-logo">
+                <img src="assets/logo.jpg" alt="DrivePro Logo" class="logo-img">
+                <div class="logo-text">
+                    <strong>DrivePro <span class="pos-role-pill">POS Kasir</span></strong>
+                    <small id="navBranchLabel">DRIVEPRO BANDUNG</small>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <a href="kasir.html" class="active">Kasir Pembayaran</a>
+                <a href="riwayat.html">Riwayat Transaksi</a>
+                <a href="profil.html">Profil &amp; Laci Kasir</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="pos-page-hero">
+        <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+            <div>
+                <h1>Kasir &amp; Penyelesaian Pembayaran</h1>
+                <p>Proses tagihan servis bengkel maupun pembelian sparepart langsung tanpa servis.</p>
+            </div>
+
+            <!-- Pilihan Mode Kasir -->
+            <div style="display:inline-flex; background:rgba(255,255,255,0.14); padding:5px; border-radius:12px; gap:6px;">
+                <button type="button" id="btnTabServiceBill" onclick="switchPosMode('service')"
+                        style="border:none; background:#ffffff; color:#07193d; padding:9px 15px; border-radius:9px; font-size:13px; font-weight:800; cursor:pointer;">
+                    Tagihan Servis Bengkel
+                </button>
+                <button type="button" id="btnTabRetailPart" onclick="switchPosMode('retail')"
+                        style="border:none; background:transparent; color:#ffffff; padding:9px 15px; border-radius:9px; font-size:13px; font-weight:800; cursor:pointer;">
+                    + Beli Sparepart Saja
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="pos-split-grid">
+            <!-- KOLOM KIRI: DAFTAR TAGIHAN SERVIS ATAU KATALOG SPAREPART -->
+            <div class="card-box" id="posLeftPanel"></div>
+
+            <!-- KOLOM KANAN: KERANJANG SPAREPART / INVOICE & PEMBAYARAN -->
+            <div id="checkoutDetailContainer"></div>
+        </div>
+    </main>
+
+    <!-- MODAL STRUK PEMBAYARAN LUNAS -->
+    <div class="modal-backdrop" id="receiptModal">
+        <div class="modal-card" style="max-width:450px;">
+            <div style="text-align:center; margin-bottom:14px;">
+                <div style="width:48px; height:48px; border-radius:50%; background:var(--success-bg); color:var(--success-text); display:inline-flex; align-items:center; justify-content:center; font-size:24px; font-weight:800; margin-bottom:8px;">&#10003;</div>
+                <h3 style="font-size:18px; font-weight:800; color:var(--blue-dark);">Pembayaran Berhasil!</h3>
+                <small style="color:var(--text-muted);" id="receiptMetaText">POS-000 • Lunas</small>
+            </div>
+
+            <div id="receiptBodyContent" style="background:#f8fafd; border:1px dashed #cbd5e1; border-radius:12px; padding:14px; font-size:13px; margin-bottom:16px; display:flex; flex-direction:column; gap:6px;"></div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <button type="button" class="btn-outline" onclick="document.getElementById('receiptModal').style.display='none'">Tutup</button>
+                <a href="profil.html" class="btn-primary">Cek Saldo Kasir &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2026 DrivePro Point of Sale System</span>
+            <span>Terintegrasi dengan Workshop &amp; Sparepart Retail</span>
+        </div>
+    </footer>
+
+    <script src="js/pos-store.js"></script>
+    <script src="js/kasir.js"></script>
+</body>
+</html>

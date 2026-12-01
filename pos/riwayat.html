@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Transaksi POS — DrivePro</title>
+    <link rel="stylesheet" href="css/pos.css">
+</head>
+<body>
+
+    <header class="top-navbar">
+        <div class="nav-container">
+            <a href="kasir.html" class="brand-logo">
+                <img src="assets/logo.jpg" alt="DrivePro Logo" class="logo-img">
+                <div class="logo-text">
+                    <strong>DrivePro <span class="pos-role-pill">POS Kasir</span></strong>
+                    <small id="navBranchLabel">DRIVEPRO BANDUNG</small>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <a href="kasir.html">Kasir Pembayaran</a>
+                <a href="riwayat.html" class="active">Riwayat Transaksi</a>
+                <a href="profil.html">Profil &amp; Laci Kasir</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="pos-page-hero">
+        <div class="container">
+            <h1>Riwayat Transaksi Pembayaran</h1>
+            <p>Cari riwayat pembayaran lunas berdasarkan tanggal, nama kasir, atau kode transaksi customer.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Bar Filter + Tombol Search -->
+        <div class="card-box" style="margin-bottom:20px;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:12px; align-items:end;">
+                <div class="field-group">
+                    <label>Tanggal Transaksi (Opsional)</label>
+                    <input type="date" id="filterPosDate">
+                </div>
+                <div class="field-group">
+                    <label>Nama Kasir (Opsional)</label>
+                    <select id="filterPosCashier">
+                        <option value="ALL">Semua Kasir Cabang</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label>Kode Transaksi Customer / Nama (Opsional)</label>
+                    <input type="text" id="filterPosCode" placeholder="Contoh: TRX-001 / BK-001 / Budi" onkeydown="if(event.key==='Enter') applyPosHistoryFilter()">
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn-primary" style="flex:1;" onclick="applyPosHistoryFilter()">
+                        Cari Transaksi
+                    </button>
+                    <button type="button" class="btn-outline" onclick="resetPosHistoryFilter()">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabel Riwayat Transaksi Lunas -->
+        <div class="card-box" style="padding:0; overflow-x:auto; margin-bottom:48px;">
+            <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                <thead style="background:#f8fafd; border-bottom:1.5px solid #e2e8f0; text-align:left; color:var(--blue-dark);">
+                    <tr>
+                        <th style="padding:14px 16px;">Kode Transaksi &amp; Struk</th>
+                        <th style="padding:14px 16px;">Tanggal &amp; Jam Bayar</th>
+                        <th style="padding:14px 16px;">Customer &amp; Kendaraan</th>
+                        <th style="padding:14px 16px;">Nama Kasir</th>
+                        <th style="padding:14px 16px;">Metode Bayar</th>
+                        <th style="padding:14px 16px; text-align:right;">Total Lunas</th>
+                    </tr>
+                </thead>
+                <tbody id="posHistoryTableBody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2026 DrivePro Point of Sale System</span>
+            <span>Audit &amp; Cashier Transaction Log</span>
+        </div>
+    </footer>
+
+    <script src="js/pos-store.js"></script>
+    <script src="js/riwayat.js"></script>
+</body>
+</html>
